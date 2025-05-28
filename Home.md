@@ -1,15 +1,13 @@
-```markdown
 # Welcome to the SLICER Wiki!
 
-SLICER (Sequenced Long-read Identifier, Cutter, Extractor, and Reporter) is a bioinformatics pipeline for analyzing complex engineered DNA constructs from PacBio long-read sequencing data. This Wiki provides detailed documentation to help you install, configure, and run SLICER, as well as understand its outputs.
+SLICER (**S**equencing **L**ong-read **I**dentifier of **C**omplex **E**lement **R**egions) is a bioinformatics pipeline for analyzing complex engineered DNA constructs from PacBio long-read sequencing data. This Wiki provides detailed documentation to help you install, configure, and run SLICER, as well as understand its outputs.
 
 ## Navigation
 
-* **[[Introduction|Home]]**: You are here.
 * **[[Installation]]**: Step-by-step installation guide.
 * **[[Input Files and Configuration]]**: Understanding input requirements and the configuration file.
 * **[[SLICER Workflow]]**: A detailed look at how SLICER processes data.
-* **[[Running SLICER]]**: How to execute SLICER with examples.
+* **[[Running SLICER]]**: How to execute SLICER.
 * **[[De Novo Reference Prediction]]**: Understanding the "Slope" and "Distance" methods.
     * **[[The Slope Method]]**
     * **[[The Distance Method]]**
@@ -20,19 +18,23 @@ SLICER (Sequenced Long-read Identifier, Cutter, Extractor, and Reporter) is a bi
 ## Quick Overview
 
 SLICER is designed to:
-* Process PacBio long-read sequencing data (HiFi and CLR).
+* Process PacBio/ONT long-read sequencing data (uBAM/fq.gz).
 * Dynamically identify and extract key elements (barcodes, core sequences) from engineered DNA constructs using user-defined anchor sequences.
 * Perform robust demultiplexing of pooled libraries.
 * Generate reference sequences *de novo* when prior references are unavailable.
 * Provide comprehensive quantification and quality reports.
 
-It is particularly useful for analyzing constructs from Golden Gate assemblies, plasmid libraries, and CRISPR-related sequencing experiments.
+It is particularly useful for analyzing designs/constructs from Golden Gate assemblies, plasmid libraries, and CRISPR-related sequencing experiments.
 
 ## Assumed Read Structure
 
 SLICER assumes your sequenced constructs generally follow this structure:
 
 `[Left Backbone] --- LFS --- Barcode --- RFS --- Core Sequence --- [Right Backbone]`
+
+OR
+
+`[Left Backbone] --- LFS --- Core Sequence --- RFS --- Barcode --- [Right Backbone]`
 
 Where:
 * **LFS:** Left Flanking Sequence (immediately upstream of the barcode).
