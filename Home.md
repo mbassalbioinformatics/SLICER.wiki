@@ -1,5 +1,7 @@
 # Welcome to the SLICER Wiki!
 
+![logo v1](https://github.com/user-attachments/assets/e0e3caf8-5328-470a-bb72-9c7c538cb717)
+
 SLICER (**S**equencing **L**ong-read **I**dentifier of **C**omplex **E**lement **R**egions) is a bioinformatics pipeline for analyzing complex engineered DNA constructs from PacBio long-read sequencing data. This Wiki provides detailed documentation to help you install, configure, and run SLICER, as well as understand its outputs.
 
 ## Navigation
